@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Kevin Jonathan Suyono - Desainer Komunikasi Visual">
+    <title>Kevin Jonathan Suyono - Visual Designer</title>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --secondary: #8b5cf6;
+            --accent: #f43f5e;
+            --dark: #020617;
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo { font-family: 'Space Grotesk', sans-serif; }
+
+        /* --- Scrollbar Custom --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 4px; }
+
+        /* --- Navigation --- */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav.scrolled {
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover { color: #fff; }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 110;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-main);
+            transition: all 0.3s ease;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        /* Abstract Background Elements */
+        .glow-blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            filter: blur(80px);
+            z-index: 0;
+        }
+        .blob-1 { top: -20%; left: -10%; animation: float 8s infinite alternate; }
+        .blob-2 { bottom: -20%; right: -10%; background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%); animation: float 10s infinite alternate-reverse; }
+
+        .hero-container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex; /* Changed to flex for 1 column vertical alignment */
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+        }
+
+        .hero-text {
+            padding-right: 0;
+            max-width: 800px; /* Limit width for better readability on 1 col */
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-group { display: flex; gap: 1rem; }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--dark);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,255,255,0.1); }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background: rgba(255,255,255,0.05);
+        }
+        .btn-outline:hover { border-color: var(--text-main); background: rgba(255,255,255,0.1); }
+
+        /* --- THE PORTRAIT LAYER REVISED --- */
+        .hero-portrait-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Behind content */
+            pointer-events: none;
+        }
+
+        .hero-portrait-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            
+            /* Animation */
+            opacity: 0;
+            transform: translateX(100px); /* From Right */
+            animation: portraitSlideIn 3s ease-out forwards; /* Slow fade in */
+        }
+
+        /* Overlay gradient so text remains readable over the image */
+        .portrait-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--dark) 10%, transparent 50%, transparent 100%);
+            z-index: 6;
+        }
+
+        @keyframes portraitSlideIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* --- Section Styling --- */
+        section { padding: 6rem 2rem; max-width: 1400px; margin: 0 auto; position: relative; z-index: 10; }
+        
+        .section-header { margin-bottom: 4rem; text-align: center; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 1rem; }
+        .section-header p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Skills Grid (Modern Cards) --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            transform: translateX(-100%); transition: 0.5s;
+        }
+
+        .skill-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .skill-card:hover::before { transform: translateX(100%); }
+
+        .skill-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+        
+        /* --- Portfolio Grid (Masonry feel) --- */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            group: 'item';
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img { transform: scale(1.1); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; transform: translateY(0); }
+
+        /* --- Experience (Timeline) --- */
+        .timeline { border-left: 2px solid var(--border); margin-left: 1rem; padding-left: 2rem; }
+        .timeline-item { position: relative; margin-bottom: 3rem; }
+        .timeline-dot {
+            position: absolute; left: -2.6rem; top: 0;
+            width: 1.2rem; height: 1.2rem;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+        .timeline-date { color: var(--primary); font-weight: 600; margin-bottom: 0.5rem; display: block; }
+        
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 4rem 2rem;
+            text-align: center;
+            background: rgba(2, 6, 23, 0.5);
+        }
+
+        @keyframes float { 0% { transform: translateY(0px); } 100% { transform: translateY(20px); } }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 968px) {
+            /* Hamburger & Mobile Menu */
+            .hamburger { display: flex; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                width: 70%;
+                background: rgba(2, 6, 23, 0.95);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transform: translateX(100%);
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 90;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            }
+            .nav-links.active { transform: translateX(0); }
+            
+            /* Hamburger Animation */
+            .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+            .hero-container { 
+                /* grid-template-columns: 1fr;  Ignored in flex, but harmless */
+                text-align: center; 
+                justify-content: center; 
+                align-items: center; /* Center align items for mobile */
+            }
+            .hero-text { padding-right: 0; z-index: 20; }
+            .hero-portrait-wrapper { 
+                width: 100%; 
+                opacity: 0.3; /* Fade image more on mobile so text is readable */
+                /* right: -20%; Removed as we want full cover */
+            }
+            .portrait-overlay { background: linear-gradient(to bottom, var(--dark), transparent, var(--dark)); }
+            .btn-group { justify-content: center; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body x-data="{ 
+    mobileMenu: false, 
+    activeFilter: 'semua',
+    loading: true 
+}" @scroll.window="scrolled = window.pageYOffset > 50">
+
+    <nav class="nav" :class="{ 'scrolled': scrolled }" x-data="{ scrolled: false }">
+        <div class="nav-container">
+            <div class="logo">Kevin Jonathan Suyono</div>
+            
+            <div class="hamburger" @click="mobileMenu = !mobileMenu" :class="{ 'active': mobileMenu }">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-links" :class="{ 'active': mobileMenu }"> 
+                <li><a href="#home" @click="mobileMenu = false">Home</a></li>
+                <li><a href="#skills" @click="mobileMenu = false">Skills</a></li>
+                <li><a href="#portfolio" @click="mobileMenu = false">Works</a></li>
+                <li><a href="#experience" @click="mobileMenu = false">Experience</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="glow-blob blob-1"></div>
+        <div class="glow-blob blob-2"></div>
+
+        <div class="hero-portrait-wrapper">
+            <img src="https://res.cloudinary.com/dslfarxct/image/upload/v1768278286/kepin_opyxz5.webp" 
+                 alt="Kevin Jonathan Suyono Portrait" 
+                 class="hero-portrait-img">
+            
+            <div class="portrait-overlay"></div>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-text">
+                <span class="hero-badge">Available for Hire</span>
+                <h1>Visual Design<br><span class="gradient-text">Solutions.</span></h1>
+                <p>
+                    Saya Kevin Jonathan Suyono. Desainer Komunikasi Visual yang menggabungkan 
+                    fotografi presisi, ilustrasi kreatif, dan motion graphic dinamis untuk 
+                    membangun identitas brand yang kuat.
+                </p>
+                <div class="btn-group">
+                    <a href="#portfolio" class="btn btn-primary">Lihat Karya</a>
+                    <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <h2>Keahlian Profesional</h2>
+            <p>Kombinasi teknis dan kreatifitas untuk hasil visual terbaik.</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <span class="skill-icon">📷</span>
+                <h3>Fotografi</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.5rem;">Spesialisasi produk & event documentation. Expert menggunakan Canon EOS series dengan pemahaman lighting studio.</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">🎥</span>
+                <h3>Videografi</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.5rem;">End-to-end production dari storyboard hingga editing/grading menggunakan Adobe Premiere & After Effects.</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">🎨</span>
+                <h3>Branding Identity</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.5rem;">Perancangan logo, panduan visual (GSM), dan materi promosi cetak maupun digital.</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">✨</span>
+                <h3>Motion Graphic</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.5rem;">Membuat aset visual bergerak untuk kebutuhan iklan media sosial yang engaging.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="section-header">
+            <h2>Selected Works</h2>
+            <p>Kurasi karya terbaik dari proyek branding hingga fotografi.</p>
+        </div>
+
+        <div class="filter-container">
+            <button @click="activeFilter = 'semua'" :class="{ 'active': activeFilter === 'semua' }" class="filter-btn">All</button>
+            <button @click="activeFilter = 'branding'" :class="{ 'active': activeFilter === 'branding' }" class="filter-btn">Branding</button>
+            <button @click="activeFilter = 'editorial'" :class="{ 'active': activeFilter === 'editorial' }" class="filter-btn">Editorial</button>
+            <button @click="activeFilter = 'fotografi'" :class="{ 'active': activeFilter === 'fotografi' }" class="filter-btn">Photography</button>
+        </div>
+
+        <div class="portfolio-grid" x-data="{
+            works: [
+                { 
+                    title: 'Chinese Culinary Book', 
+                    cat: 'editorial',
+                    img: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=80',
+                    desc: 'Layout Design & Food Photography' 
+                },
+                { 
+                    title: 'Brand Identity Suite', 
+                    cat: 'branding',
+                    img: 'https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=600&q=80',
+                    desc: 'Logo Development & Merchandise' 
+                },
+                { 
+                    title: 'Harsut Coffee Branding', 
+                    cat: 'branding',
+                    img: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80',
+                    desc: 'Packaging & Visual Identity' 
+                },
+                { 
+                    title: 'Authentic Cuisine Photo', 
+                    cat: 'fotografi',
+                    img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80',
+                    desc: 'Commercial Food Photography' 
+                },
+                { 
+                    title: 'Cultural Poster Series', 
+                    cat: 'editorial',
+                    img: 'https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?auto=format&fit=crop&w=600&q=80',
+                    desc: 'Digital Imaging & Layout' 
+                },
+                { 
+                    title: 'Merchandise Collection', 
+                    cat: 'branding',
+                    img: 'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=600&q=80',
+                    desc: 'Apparel & Accessories Design' 
+                }
+            ]
+        }">
+            <template x-for="item in works.filter(w => activeFilter === 'semua' || w.cat === activeFilter)">
+                <div class="portfolio-item">
+                    <img :src="item.img" :alt="item.title" class="portfolio-img">
+                    <div class="portfolio-overlay">
+                        <span style="color:var(--primary); font-size:0.8rem; font-weight:bold; text-transform:uppercase;" x-text="item.cat"></span>
+                        <h3 style="font-size:1.4rem; color:white; margin:0.2rem 0;" x-text="item.title"></h3>
+                        <p style="color:rgba(255,255,255,0.8); font-size:0.9rem;" x-text="item.desc"></p>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="section-header">
+            <h2>Perjalanan Karir</h2>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">2025 - Sekarang</span>
+                <h3>Research and Development & Creative Team</h3>
+                <p style="color:var(--text-muted)">Waigeo Indonesia</p>
+                <p style="margin-top:0.5rem; font-size:0.95rem; color:var(--text-main)">Bertanggung jawab atas inovasi produk dan visual kreatif perusahaan.</p>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">2024</span>
+                <h3>Research and Development</h3>
+                <p style="color:var(--text-muted)">Waigeo Indonesia</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">2022 - 2023</span>
+                <h3>Creative Lead & Organization</h3>
+                <p style="color:var(--text-muted)">Universitas Ma Chung</p>
+                <p style="margin-top:0.5rem; font-size:0.95rem; color:var(--text-main)">Ketua UKM Wushu, Divisi Publikasi Dokumentasi MaChung Training.</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <span class="timeline-date">2019 - 2020</span>
+                <h3>Graphic Design Intern</h3>
+                <p style="color:var(--text-muted)">Percetakan Bellbook Malang</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="text-align:center; padding-bottom:8rem;">
+        <h2 style="font-size:3rem; margin-bottom:2rem;">Let's create something<br><span class="gradient-text">extraordinary.</span></h2>
+        
+        <div style="display:flex; justify-content:center; gap:2rem; flex-wrap:wrap;">
+            <a href="https://instagram.com/kevinjonathan.sj.s" target="_blank" class="btn btn-outline">
+                📷 Instagram
+            </a>
+            <a href="https://wa.me/6281555678862" target="_blank" class="btn btn-primary">
+                💬 WhatsApp Now
+            </a>
+            <a href="mailto:kevinjonathansuyono1@gmail.com" class="btn btn-outline">
+                ✉️ Email Me
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p style="color:var(--text-muted)">© 2026 Kevin Jonathan Suyono. All Rights Reserved.</p>
+        <p style="font-size:0.8rem; color:var(--text-muted); opacity:0.6; margin-top:0.5rem;">Malang, East Java, Indonesia</p>
+    </footer>
+
+</body>
+</html>
